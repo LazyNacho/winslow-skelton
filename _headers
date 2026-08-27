@@ -1,0 +1,8 @@
+# Cloudflare Pages headers.
+#
+# PRE-LAUNCH GUARD — delete this file at launch (step 7 in DEPLOY.md).
+# Until LPL compliance signs off, keep the site out of search results.
+# Cloudflare adds X-Robots-Tag: noindex to preview deployments automatically,
+# but NOT to the production winslow-skelton.pages.dev URL, so we add it here.
+/*
+  X-Robots-Tag: noindex

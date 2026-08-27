@@ -44,11 +44,22 @@ All colors live in `:root` at the top of `css/style.css`. Change them there to r
 3. **Headshots.** Replace the `.avatar` initials divs on `about.html` with `<img>` tags.
 4. **Real blog posts.** Copy `blog/sample-post.html` for each post; add a card on `blog.html`.
 
-## Deploy to Cloudflare Pages
+## Deploy
 
-1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → connect this Git repo (or drag-and-drop the folder).
-2. No build command, no framework preset. Build output directory: `/`.
-3. Project → **Custom domains** → add `winslowskelton.com` and `www.winslowskelton.com`. Since the domain is already in your Cloudflare account, DNS records are created automatically and HTTPS is issued.
-4. Future updates: push to the connected repo, or re-upload changed files.
+**[`DEPLOY.md`](DEPLOY.md) is the full runbook** — it's authoritative, and the order of its steps
+matters.
 
-`wrangler.jsonc` is included if you'd rather deploy with `npx wrangler deploy` as a Workers static-assets project.
+Short version: push to GitHub → connect the repo to Cloudflare Pages (no build command, output
+directory `/`) → send `winslow-skelton.pages.dev` to compliance → attach the domain → remove the
+pre-launch noindex guards.
+
+### Pre-launch guards
+
+The repo ships two, because Cloudflare only marks *preview* deployments `noindex` — the production
+`pages.dev` URL is indexable by default:
+
+- `_headers` — sends `X-Robots-Tag: noindex` on every path.
+- `robots.txt` — set to `Disallow: /`, with the launch version commented out inside it.
+
+**Both must be removed at launch** (step 7 of `DEPLOY.md`). Until then the site is reachable by
+anyone with the link, but stays out of search results.

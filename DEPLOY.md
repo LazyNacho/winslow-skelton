@@ -1,113 +1,218 @@
 # Deploying winslowskelton.com
 
-Everything below assumes the domain `winslowskelton.com` is already in your Cloudflare account
-(it is) and that `overwatch-wealth.com` stays exactly as it is. The two sites are separate
-Cloudflare Pages projects on separate domains in the same account — nothing here touches Overwatch.
+Static site, no build step, hosted on Cloudflare Pages. The domain `winslowskelton.com` is already
+registered in your Cloudflare account, which makes the DNS side automatic.
+
+`overwatch-wealth.com` is untouched by any of this — the two sites are separate Pages projects on
+separate domains in the same account.
+
+**Order matters.** Steps 1–4 put the site online at a `pages.dev` URL that is deliberately kept out
+of search results. Step 5 is the LPL compliance review. Only steps 6–7 attach the real domain and
+open the site to search engines. Don't reorder them.
+
+---
+
+## Before you start
+
+- A GitHub account with access to `LazyNacho` (you).
+- The Cloudflare account that holds `winslowskelton.com`.
+- Optional: the GitHub CLI (`gh`). Everything below also works through the web UI.
 
 ---
 
 ## 1. Push the repo to GitHub
 
-This folder is already a git repository with one commit on `main`.
+This folder is already a git repository with its history intact. From inside it:
 
 ```bash
 # with the GitHub CLI
 gh repo create LazyNacho/winslow-skelton --private --source=. --push
+```
 
-# or manually: create an empty repo named winslow-skelton on github.com, then
+Or manually — create an empty repo named `winslow-skelton` on github.com (no README, no
+.gitignore, no licence), then:
+
+```bash
 git remote add origin https://github.com/LazyNacho/winslow-skelton.git
 git push -u origin main
 ```
 
-Keep it private until LPL compliance has signed off.
+Keep the repo **private** until compliance has signed off.
 
 ---
 
 ## 2. Create the Cloudflare Pages project
 
-1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Pick `LazyNacho/winslow-skelton`, production branch `main`.
-3. Build settings — leave everything empty:
+1. Cloudflare dashboard → **Workers & Pages**.
+2. **Create application** → **Pages** tab → **Connect to Git**.
+3. Authenticate with GitHub, pick `LazyNacho/winslow-skelton`, then **Install & Authorize**
+   (a private repo needs the Cloudflare GitHub app installed on it).
+4. **Begin setup**, then fill in:
 
    | Field | Value |
    |---|---|
+   | Project name | `winslow-skelton` |
+   | Production branch | `main` |
    | Framework preset | None |
-   | Build command | *(blank)* |
+   | Build command | *(leave blank)* |
    | Build output directory | `/` |
 
-4. **Save and Deploy.** You get a `winslow-skelton.pages.dev` URL in about 30 seconds.
+5. **Save and Deploy.** The first build takes well under a minute — there's nothing to compile,
+   Cloudflare just uploads the files.
 
-**Use the `.pages.dev` URL for the compliance submission.** It's a real, shareable URL that isn't
-attached to your domain and isn't indexed, so LPL can review the live site before anything points
-at `winslowskelton.com`.
+You now have `https://winslow-skelton.pages.dev`.
 
 ---
 
-## 3. Attach the domain
+## 3. Confirm the site is not indexable yet
 
-Once compliance approves:
+The repo ships two pre-launch guards, because Cloudflare only adds `X-Robots-Tag: noindex`
+automatically to *preview* deployments — **the production `pages.dev` URL is indexable by default.**
 
-1. Pages project → **Custom domains** → **Set up a custom domain** → `winslowskelton.com`.
+- `_headers` sends `X-Robots-Tag: noindex` on every path.
+- `robots.txt` is set to `Disallow: /`.
+
+Check the header actually landed:
+
+```bash
+curl -sI https://winslow-skelton.pages.dev | grep -i x-robots-tag
+# expect: x-robots-tag: noindex
+```
+
+If that prints nothing, the `_headers` file didn't deploy — confirm it's at the repo root and that
+the build output directory is `/`.
+
+Note that "not indexed" is not "not public". Anyone with the link can open a `pages.dev` URL. That
+is fine for a compliance reviewer; it is not a place to put anything confidential.
+
+---
+
+## 4. Click through it once yourself
+
+Open every page and check the things a deploy can break: the header mark and favicon render, the
+Google Fonts load (headings should be Source Serif, not Times), the client-portal links on
+`links.html` open, and the form on `schedule.html` submits.
+
+---
+
+## 5. Send it to LPL compliance
+
+Send `https://winslow-skelton.pages.dev`. What they will be looking at, and what still needs their
+input:
+
+| Where | What's outstanding |
+|---|---|
+| `disclosures.html` | Draft language throughout; the registered-states sentence is a placeholder |
+| Every page footer | `[PENDING LPL COMPLIANCE REVIEW]` marker in the last disclosure paragraph |
+| `blog/midyear-outlook-2026.html` | `[Insert LPL tracking number per compliance review.]` |
+
+Apply their edits, commit, push. Each push redeploys in seconds, so you can iterate with them on
+the same URL.
+
+---
+
+## 6. Attach the domain
+
+Only once compliance has approved.
+
+1. Pages project → **Custom domains** → **Set up a domain** → `winslowskelton.com`.
+   Cloudflare creates the CNAME for you because the zone is already in your account.
 2. Repeat for `www.winslowskelton.com`.
+3. Leave the zone's SSL/TLS mode on **Full (strict)**. Pages serves a valid certificate.
 
-Because the zone is already in your Cloudflare account, Cloudflare writes the CNAME records and
-issues the certificate itself. No manual DNS. Propagation is usually a minute or two.
+### Send www to the apex
 
-### Pick one canonical hostname
+Serving identical pages on both hostnames splits your SEO. The repo's `og:url` tags and
+`sitemap.xml` both assume the apex is canonical, so redirect `www` to it:
 
-Serving the same pages on both the apex and `www` splits your SEO. Send one to the other with a
-redirect rule — Cloudflare dashboard → the `winslowskelton.com` zone → **Rules** → **Redirect Rules**
-→ **Create rule**:
+Zone `winslowskelton.com` → **Rules** → **Redirect Rules** → **Create rule**:
 
 - **If** — Hostname equals `www.winslowskelton.com`
-- **Then** — Dynamic redirect, 301, expression `concat("https://winslowskelton.com", http.request.uri.path)`
+- **Then** — Dynamic redirect, status **301**, expression:
+  `concat("https://winslowskelton.com", http.request.uri.path)`
 
-That makes the apex canonical, which is what the `og:url` tags and `sitemap.xml` in this repo
-already assume. If you'd rather make `www` canonical, flip the rule *and* update those two.
-
-### SSL/TLS
-
-Leave the zone on **Full (strict)**. Pages serves a valid certificate, so nothing to configure.
+If you'd rather make `www` canonical, flip the rule *and* update `og:url` in all nine pages plus
+`sitemap.xml`.
 
 ---
 
-## 4. Updating the site later
+## 7. Open it to search engines
 
-Push to `main` and Cloudflare rebuilds automatically. Every push also gets its own preview URL,
-which is a convenient way to send a proposed change to compliance without touching production.
+This is the step that's easy to forget. Two edits, one commit:
 
-If you'd rather deploy without Git, `wrangler.jsonc` is included:
+1. **Delete `_headers`.**
+2. **Replace `robots.txt`** with the launch block that's commented out inside it:
+
+   ```
+   User-agent: *
+   Allow: /
+
+   Sitemap: https://winslowskelton.com/sitemap.xml
+   ```
+
+```bash
+git rm _headers
+# edit robots.txt
+git commit -am "Launch: allow indexing"
+git push
+```
+
+Then verify the guard is gone:
+
+```bash
+curl -sI https://winslowskelton.com | grep -i x-robots-tag   # expect: no output
+curl -s  https://winslowskelton.com/robots.txt                # expect: Allow: /
+```
+
+Finally, submit `https://winslowskelton.com/sitemap.xml` in Google Search Console.
+
+---
+
+## 8. The rest of the launch checklist
+
+Not blockers for deploying, but the site isn't finished without them.
+
+| | Item | Notes |
+|---|---|---|
+| ☐ | **Second Formspree form** | `schedule.html` posts to form ID `mdarrkly` — the *same* form as overwatch-wealth.com, so meeting requests from both sites land in one inbox. Create a second form at [formspree.io](https://formspree.io) and swap the ID in the form's `action`. The hidden `_subject` field already says `winslowskelton.com`, so you can tell them apart in the email body meanwhile. |
+| ☐ | **Headshots** | `about.html` uses initials in `.avatar` divs. Replace with `<img>` tags. |
+| ☐ | **Insights backlog** | Four of five cards on `blog.html` are placeholders pointing at the post template. Publish real posts or trim the grid. |
+
+---
+
+## Updating the site later
+
+Push to `main`; Cloudflare rebuilds automatically. Every push to any *other* branch gets its own
+preview URL — which is the clean way to send a proposed change to compliance without touching
+production. Those preview URLs carry `noindex` automatically.
+
+### Rolling back
+
+Pages project → **Deployments** → find the last good one → **Manage deployment** → **Rollback**.
+Instant, and it doesn't touch your git history.
+
+### Deploying without Git
+
+`wrangler.jsonc` is included if you'd rather push directly:
 
 ```bash
 npx wrangler deploy
 ```
 
----
-
-## 5. Before you point the domain — the real checklist
-
-| | Item | Why it matters |
-|---|---|---|
-| ☐ | **LPL compliance review** | The footer disclosure and `disclosures.html` still carry `[PENDING LPL COMPLIANCE REVIEW]` markers, and the registered-states sentence is a placeholder. This is the blocking item. |
-| ☐ | **Second Formspree form** | `schedule.html` still posts to form ID `mdarrkly` — the *same* form as overwatch-wealth.com. Create a second form at formspree.io and swap the ID in the `action` attribute, or meeting requests from both sites land in one undifferentiated inbox. The hidden `_subject` field already says `winslowskelton.com`, so you'd be able to tell them apart in the email body, but separate forms are cleaner. |
-| ☐ | **Headshots** | `about.html` uses initials in `.avatar` divs. Replace with `<img>` tags when photos are ready. |
-| ☐ | **Insights backlog** | Four of the five cards on `blog.html` are placeholders pointing at the post template. Either publish real posts or trim the grid before launch. |
-| ☐ | **LPL tracking numbers** | The Midyear Outlook post has an `[Insert LPL tracking number per compliance review.]` marker. |
-
-If you do attach the domain before approval, either add `Disallow: /` to `robots.txt` temporarily
-or keep the site behind Cloudflare Access — an indexed, unapproved advisor site is the kind of
-thing compliance asks about later.
+That publishes as a Workers static-assets project rather than a Pages project. Pick one path and
+stay on it — running both against the same domain will fight over the DNS record. Note that
+`_headers` is a Pages feature and is ignored on the Workers path.
 
 ---
 
-## 6. What's shared with the Overwatch site, and what isn't
+## What's shared with the Overwatch site
 
 **Shared:** page structure, component classes, copy skeleton, the Formspree account, the client
-portal links (eMoney/AccountView/Wealth.com), and the team's contact details.
+portal links (eMoney / AccountView / Wealth.com), and the team's contact details.
 
-**Not shared:** brand tokens, fonts, logo, favicon, OG card, page titles and meta descriptions, and
-the hero/CTA copy that carried the Overwatch "watching over you" metaphor.
+**Not shared:** brand tokens, fonts, logo, favicon, social card, page titles and meta descriptions,
+and the hero and CTA copy that carried the Overwatch "watching over you" metaphor.
 
-A change to shared structure has to be made in both repos. If that becomes a chore, the natural next
-step is to pull the header/footer into a small template and generate both sites from one source —
-but at two sites and nine pages, copying the change is still cheaper than building that.
+A change to shared structure has to be made in both repos. If that becomes a chore, the next step
+is pulling the header and footer into a template and generating both sites from one source — but at
+two sites and nine pages, copying the change is still cheaper than building that.

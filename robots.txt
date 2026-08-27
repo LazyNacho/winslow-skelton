@@ -1,4 +1,9 @@
+# PRE-LAUNCH GUARD — replace with the launch block below at step 7 in DEPLOY.md.
 User-agent: *
-Allow: /
+Disallow: /
 
-Sitemap: https://winslowskelton.com/sitemap.xml
+# LAUNCH VERSION (swap in once LPL compliance has approved the site):
+# User-agent: *
+# Allow: /
+#
+# Sitemap: https://winslowskelton.com/sitemap.xml
