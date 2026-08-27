@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schedule a Meeting | Winslow Skelton Wealth Management</title>
+<meta name="description" content="Request an introductory meeting with the Winslow Skelton Wealth Management team.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Winslow Skelton Wealth Management">
+<meta property="og:title" content="Schedule a Meeting | Winslow Skelton Wealth Management">
+<meta property="og:description" content="Request an introductory meeting with the Winslow Skelton Wealth Management team.">
+<meta property="og:url" content="https://winslowskelton.com/schedule.html">
+<meta property="og:image" content="https://winslowskelton.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html" aria-label="Winslow Skelton Wealth Management — home">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" rx="7" fill="#0f2e4c"/>
+        <path d="M6.5 10.5 L11 21.8 L16 13.6 L21 21.8 L25.5 8.4" fill="none" stroke="#c79a54" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="logo-text"><span class="logo-name">Winslow Skelton</span><span class="logo-sub">Wealth Management</span></span>
+    </a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="blog.html">Insights</a></li>
+      <li><a href="links.html">Links</a></li>
+      <li><a href="schedule.html" class="nav-cta active">Schedule a Meeting</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Schedule a Meeting</span>
+    <h1>Let's start the conversation.</h1>
+    <p>Tell us a little about yourself and what's on your mind. Our team will reach out within one business day to set up a time to meet.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <!-- Formspree: submissions are emailed to Marlene (marlene.malchow@lpl.com) for coordination -->
+    <div class="form-success" id="form-success">✓ Thank you — your request has been sent. Our team will reach out within one business day.</div>
+    <form class="contact" id="meeting-form" action="https://formspree.io/f/mdarrkly" method="POST">
+      <input type="hidden" name="_subject" value="New meeting request — winslowskelton.com">
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="field-row">
+        <div class="field">
+          <label for="name">Full name *</label>
+          <input type="text" id="name" name="name" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="contact-pref">Preferred contact method</label>
+          <select id="contact-pref" name="contact_preference">
+            <option>Email</option>
+            <option>Phone</option>
+            <option>Either</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="topic">What would you like to discuss?</label>
+        <select id="topic" name="topic">
+          <option>Financial planning</option>
+          <option>Investment management</option>
+          <option>Insurance (life, disability, long-term care)</option>
+          <option>Estate planning &amp; gifting</option>
+          <option>Tax strategy</option>
+          <option>Not sure yet — general introduction</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="timing">Preferred meeting timing</label>
+        <select id="timing" name="timing">
+          <option>Mornings</option>
+          <option>Afternoons</option>
+          <option>Flexible</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="message">Anything else we should know?</label>
+        <textarea id="message" name="message" rows="5" placeholder="Briefly describe your situation or questions (optional)"></textarea>
+      </div>
+      <button class="btn" type="submit">Request a Meeting</button>
+      <p class="form-note">Your information is sent directly to our team and is never shared. Please don't include account numbers or sensitive personal data in this form.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Winslow Skelton Wealth Management</h4>
+        <p style="font-size:.92rem;">A financial planning-first advisory team.<br>Securities and advisory services offered through LPL Financial.</p>
+        <p style="font-size:.88rem; margin-top:12px;">210 S. Ellsworth Ave, Suite 71<br>San Mateo, CA 94401<br>Direct: 650-227-0373 · Fax: 650-341-1449<br>Toll Free: 800-350-4500 ext 352</p>
+        <p style="font-size:.88rem; margin-top:12px;"><strong>Locations:</strong> San Mateo · San Francisco · San Diego · Capitola</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="blog.html">Insights</a></li>
+      <li><a href="links.html">Links</a></li>
+          <li><a href="schedule.html">Schedule a Meeting</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://brokercheck.finra.org/" target="_blank" rel="noopener">FINRA BrokerCheck</a></li>
+          <li><a href="disclosures.html">Disclosures</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclosure">
+      <p>Check the background of your financial professional on FINRA's <a href="https://brokercheck.finra.org/" target="_blank" rel="noopener">BrokerCheck</a>.</p>
+      <p>Securities and advisory services offered through LPL Financial, a registered investment advisor. Member <a href="https://www.finra.org/" target="_blank" rel="noopener">FINRA</a>/<a href="https://www.sipc.org/" target="_blank" rel="noopener">SIPC</a>.</p>
+      <p>The LPL Financial registered representatives associated with this website may discuss and/or transact business only with residents of the states in which they are properly registered or licensed. No offers may be made or accepted from any resident of any other state.</p>
+      <p>The information on this website is for general information only and is not intended to provide specific advice or recommendations for any individual. Consult your financial, tax, or legal professional regarding your specific situation. [PENDING LPL COMPLIANCE REVIEW — update this language per your approved disclosures.]</p>
+      <p>&copy; 2026 Winslow Skelton Wealth Management. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('meeting-form').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var form = e.target;
+  var btn = form.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+  try {
+    var res = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+    if (!res.ok) throw new Error('submit failed');
+    form.style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+    document.getElementById('form-success').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = 'Request a Meeting';
+    alert('Something went wrong sending your request. Please try again, or call us at 650-227-0350.');
+  }
+});
+</script>
+
+</body>
+</html>

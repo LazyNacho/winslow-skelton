@@ -1,0 +1,9 @@
+{
+	// Cloudflare Workers config — serves this repo as a static site
+	"name": "winslow-skelton",
+	"compatibility_date": "2026-07-08",
+	"assets": {
+		"directory": "./",
+		"html_handling": "auto-trailing-slash"
+	}
+}
