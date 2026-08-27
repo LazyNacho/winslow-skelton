@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Winslow Skelton Wealth Management">
-  <rect width="32" height="32" rx="7" fill="#0f2e4c"/>
-  <path d="M6.5 10.5 L11 21.8 L16 13.6 L21 21.8 L25.5 8.4"
-        fill="none" stroke="#c79a54" stroke-width="2.3"
-        stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Winslow Skelton Wealth Management">
+  <rect width="64" height="64" rx="14" fill="#0f2e4c"/>
+  <path d="M12 14 L20 36 L28 21 L36 36 L44 14" fill="none" stroke="#c79a54" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56 39 C56 33 34 33 34 39 C34 45 56 46 56 52 C56 58 34 58 34 52" fill="none" stroke="#efe7d8" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
