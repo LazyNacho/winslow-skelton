@@ -1,0 +1,6 @@
+# Normalise to LF in the repo. The site is served from Linux, and Cloudflare
+# parses _headers and robots.txt line by line — CRLF from a Windows editor
+# can break them.
+* text=auto eol=lf
+*.png binary
+*.svg text eol=lf
