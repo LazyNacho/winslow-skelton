@@ -17,6 +17,9 @@ open the site to search engines. Don't reorder them.
 - A GitHub account with access to `LazyNacho` (you).
 - The Cloudflare account that holds `winslowskelton.com`.
 - Optional: the GitHub CLI (`gh`). Everything below also works through the web UI.
+- **On Windows, use the PowerShell variants of the shell commands.** PowerShell has no `grep`, and
+  `curl` there is an alias for `Invoke-WebRequest` rather than real curl — so the checks call
+  `curl.exe` and pipe to `Select-String`. In Git Bash, use the macOS/Linux variant instead.
 
 ---
 
@@ -80,9 +83,15 @@ automatically to *preview* deployments — **the production `pages.dev` URL is i
 
 Check the header actually landed:
 
-```bash
-curl -sI https://winslow-skelton.pages.dev | grep -i x-robots-tag
+```powershell
+# PowerShell (Windows) — no grep, and `curl` is an alias for Invoke-WebRequest
+curl.exe -sI https://winslow-skelton.pages.dev | Select-String x-robots-tag
 # expect: x-robots-tag: noindex
+```
+
+```bash
+# macOS / Linux / Git Bash
+curl -sI https://winslow-skelton.pages.dev | grep -i x-robots-tag
 ```
 
 If that prints nothing, the `_headers` file didn't deploy — confirm it's at the repo root and that
@@ -90,9 +99,15 @@ the build output directory is `/`.
 
 Also confirm the repo internals aren't being served:
 
-```bash
-curl -s -o /dev/null -w "%{http_code}\n" https://winslow-skelton.pages.dev/.git/config
+```powershell
+# PowerShell
+curl.exe -s -o NUL -w '%{http_code}' https://winslow-skelton.pages.dev/.git/config
 # expect: 404
+```
+
+```bash
+# macOS / Linux / Git Bash
+curl -s -o /dev/null -w "%{http_code}\n" https://winslow-skelton.pages.dev/.git/config
 ```
 
 A `200` there means your commit history is public. Stop and fix `.assetsignore` before going
@@ -175,9 +190,16 @@ git push
 
 Then verify the guard is gone:
 
+```powershell
+# PowerShell
+curl.exe -sI https://winslowskelton.com | Select-String x-robots-tag   # expect: no output
+curl.exe -s  https://winslowskelton.com/robots.txt                     # expect: Allow: /
+```
+
 ```bash
-curl -sI https://winslowskelton.com | grep -i x-robots-tag   # expect: no output
-curl -s  https://winslowskelton.com/robots.txt                # expect: Allow: /
+# macOS / Linux / Git Bash
+curl -sI https://winslowskelton.com | grep -i x-robots-tag
+curl -s  https://winslowskelton.com/robots.txt
 ```
 
 Finally, submit `https://winslowskelton.com/sitemap.xml` in Google Search Console.
