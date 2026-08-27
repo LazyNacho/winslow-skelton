@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://winslowskelton.com/sitemap.xml
