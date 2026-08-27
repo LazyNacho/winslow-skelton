@@ -43,8 +43,14 @@ Keep the repo **private** until compliance has signed off.
 
 ## 2. Create the Cloudflare Pages project
 
-1. Cloudflare dashboard → **Workers & Pages**.
-2. **Create application** → **Pages** tab → **Connect to Git**.
+**The dashboard no longer has a "Workers & Pages" nav item.** Cloudflare is merging the two
+products, so the sidebar now shows Workers only and Pages is reached through a link inside the
+Workers create flow. Both still work; Pages is the one this repo is configured for.
+
+1. Go straight to [dash.cloudflare.com/?to=/:account/workers-and-pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages).
+   The deep link survives the nav reshuffle.
+2. **Create application**. On that screen, look for **"Looking to deploy Pages? Get started"** —
+   it's a small link near the bottom. Click it, then **Connect to Git**.
 3. Authenticate with GitHub, pick `LazyNacho/winslow-skelton`, then **Install & Authorize**
    (a private repo needs the Cloudflare GitHub app installed on it).
 4. **Begin setup**, then fill in:
@@ -81,6 +87,16 @@ curl -sI https://winslow-skelton.pages.dev | grep -i x-robots-tag
 
 If that prints nothing, the `_headers` file didn't deploy — confirm it's at the repo root and that
 the build output directory is `/`.
+
+Also confirm the repo internals aren't being served:
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" https://winslow-skelton.pages.dev/.git/config
+# expect: 404
+```
+
+A `200` there means your commit history is public. Stop and fix `.assetsignore` before going
+further.
 
 Note that "not indexed" is not "not public". Anyone with the link can open a `pages.dev` URL. That
 is fine for a compliance reviewer; it is not a place to put anything confidential.
@@ -199,9 +215,27 @@ Instant, and it doesn't touch your git history.
 npx wrangler deploy
 ```
 
-That publishes as a Workers static-assets project rather than a Pages project. Pick one path and
-stay on it — running both against the same domain will fight over the DNS record. Note that
-`_headers` is a Pages feature and is ignored on the Workers path.
+That publishes as a Workers static-assets project rather than a Pages project, using the
+`assets.directory` setting already in `wrangler.jsonc`. It's the fastest way to get the site up if
+the dashboard is fighting you, and it doesn't need the GitHub push to have worked. `_headers` is
+honoured on this path too, so the noindex guard still applies — but run the step 3 check to
+confirm, rather than assuming.
+
+The trade is that you lose deploy-on-push. You can connect the repo later and keep the same
+project.
+
+Pick one path and stay on it — running both against the same domain will fight over the DNS
+record.
+
+### Why `.assetsignore` matters here
+
+`assets.directory` is `./`, the repo root, and Wrangler does not document any automatic exclusions.
+Without `.assetsignore` a deploy would publish `.git` — your entire commit history, readable by
+anyone — along with the README and this file. `.assetsignore` (same format as `.gitignore`) is in
+the repo root and excludes them. If you ever change the deploy layout, check it still covers `.git`.
+
+`_headers` is deliberately *not* excluded. It would be publicly readable either way and contains
+nothing sensitive, and excluding it risks the noindex rule silently not applying.
 
 ---
 
