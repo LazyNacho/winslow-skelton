@@ -67,6 +67,21 @@ header {
   height: 74px;
 }
 
+/* Brand row: our lockup + the LPL Financial affiliation */
+.brand { display: flex; align-items: center; gap: 15px; min-width: 0; }
+.affil {
+  display: flex; align-items: center; gap: 9px;
+  padding-left: 15px; border-left: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.affil-via {
+  font-family: var(--font-sans);
+  font-size: .6rem; font-weight: 600;
+  letter-spacing: .17em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.affil-logo { height: 18px; width: auto; display: block; }
+
 /* Logo lockup */
 .logo { display: flex; align-items: center; gap: 11px; }
 .logo:hover { text-decoration: none; }
@@ -275,7 +290,16 @@ footer {
   .menu-btn { display: block; }
 }
 
+@media (max-width: 720px) {
+  .brand { gap: 10px; }
+  .affil { padding-left: 10px; gap: 0; }
+  .affil-via { display: none; }
+  .affil-logo { height: 15px; }
+}
+
 @media (max-width: 400px) {
   .logo-name { font-size: .98rem; }
   .logo-sub { font-size: .56rem; letter-spacing: .14em; }
+  .logo-mark { width: 40px; height: 28px; }
+  .affil-logo { height: 13px; }
 }
