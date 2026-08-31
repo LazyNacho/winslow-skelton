@@ -1,20 +1,33 @@
 # Files that must never be served as public assets.
-# Same format as .gitignore. Used by the Workers static-assets path
-# (assets.directory is "./", the repo root); harmless on Pages.
+# Same format as .gitignore. Used by the Workers static-assets path —
+# assets.directory is "./", the repo root, so ANYTHING you drop in this
+# folder is published unless it is excluded here.
 #
-# Without this, a deploy would publish .git — the entire commit history,
-# readable by anyone.
+# Rule of thumb: if it isn't a page, a stylesheet, or something in assets/,
+# it belongs in this file.
+
+# Version control and tooling
 .git
 .gitattributes
+.gitignore
 .assetsignore
-wrangler.jsonc
 .wrangler
 node_modules
-.gitignore
+wrangler.jsonc
+
+# Working documents — no markdown is ever served by this site
+*.md
 README.md
 DEPLOY.md
 
-# Post template — kept for authoring, never published.
+# Compliance submissions and drafts
+compliance-submission
+_to_delete
+
+# Transfer bundles and archives
+*.zip
+
+# Post template — kept for authoring, never published
 blog/sample-post.html
 
 # _headers is deliberately NOT listed. It is publicly readable either way and
