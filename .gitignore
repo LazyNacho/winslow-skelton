@@ -1,0 +1,5 @@
+# Transfer bundles and OS cruft — never part of the site.
+*.zip
+Thumbs.db
+Desktop.ini
+.DS_Store
