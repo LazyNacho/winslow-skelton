@@ -7,3 +7,6 @@ Desktop.ini
 # Wrangler local state — contains your Cloudflare account id.
 .wrangler/
 node_modules/
+
+# Generated compliance PDFs — rebuilt from the site, not source.
+compliance-submission/

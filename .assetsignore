@@ -14,6 +14,9 @@ node_modules
 README.md
 DEPLOY.md
 
+# Post template — kept for authoring, never published.
+blog/sample-post.html
+
 # _headers is deliberately NOT listed. It is publicly readable either way and
 # contains nothing sensitive, and excluding it risks the noindex rule silently
 # not applying.

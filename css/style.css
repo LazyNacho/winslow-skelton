@@ -164,6 +164,21 @@ section.alt { background: var(--bg-alt); }
   font-size: 1.3rem; margin-bottom: 16px;
 }
 .card p { font-size: .96rem; }
+.icon-glyph { width: 23px; height: 23px; display: block; }
+
+/* Icon set in prose headings (Services) */
+.h-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 8px; vertical-align: -8px;
+  background: var(--brass-tint); color: var(--brass-ink); margin-right: 12px;
+}
+.h-icon .icon-glyph { width: 19px; height: 19px; }
+
+/* Small glyphs inline with contact details */
+.inline-glyph {
+  width: 15px; height: 15px; display: inline-block; vertical-align: -2px;
+  color: var(--brass-ink); stroke-width: 1.7;
+}
 
 /* Team */
 .person {
@@ -249,6 +264,12 @@ footer {
   font-size: .78rem; color: var(--ink-soft); line-height: 1.6;
 }
 .disclosure p { margin-bottom: 10px; font-size: .78rem; }
+.disc-links { font-weight: 500; }
+.disc-links a { color: var(--navy); }
+.pending {
+  background: #fbf1de; color: #7a4f0f; border: 1px solid #e8d3a8;
+  border-radius: 4px; padding: 1px 6px; font-style: italic;
+}
 
 /* Prose (blog post / disclosure pages) */
 .prose { max-width: 720px; margin: 0 auto; }
@@ -302,4 +323,15 @@ footer {
   .logo-sub { font-size: .56rem; letter-spacing: .14em; }
   .logo-mark { width: 40px; height: 28px; }
   .affil-logo { height: 13px; }
+}
+
+/* Print — also what the compliance PDF capture uses */
+@media print {
+  header { position: static; background: #fff; backdrop-filter: none; }
+  .nav-links { display: flex !important; }
+  a { text-decoration: none; }
+  .card, .person, .post-card, .step { break-inside: avoid; }
+  section { padding: 44px 0; }
+  .cta-band { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .menu-btn { display: none !important; }
 }
